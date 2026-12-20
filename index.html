@@ -1019,7 +1019,7 @@ function render() {
   $('ttl').textContent = data.title || '';
   $('ttlta').textContent = data.titleTa || '';
   $('intro').textContent = data.intro || '';
-  $('foot').textContent = (data.teacher ? 'Lessons by ' + data.teacher + ' · ' : '') + 'Free for every student';
+  $('foot').textContent = data.teacher ? 'Lessons by ' + data.teacher : '';
   $('list').innerHTML = data.lessons.length ? data.lessons.map((l, i) => `
     <article class="lesson">
       <span class="num">Lesson ${i + 1} · பாடம் ${i + 1}</span>
