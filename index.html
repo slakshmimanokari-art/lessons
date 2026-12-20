@@ -55,6 +55,7 @@ footer button{margin-top:10px}
 .panel h3.ph{font-size:20px;margin:0 0 8px}
 .dl{display:inline-block;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--terra);color:#fff;text-decoration:none;font-weight:600;margin:0 8px 8px 0}
 .dl.alt{background:transparent;color:var(--ink);border:2px solid var(--gold)}
+.et-row{margin-bottom:6px}
 .dl .tq{display:inline;color:inherit;font-size:inherit;margin-left:6px}
 .tab .tq{font-size:13px;color:inherit}
 .res li{margin-bottom:10px}.res a{color:var(--terra);font-weight:600}
@@ -448,7 +449,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
    "etext": {
     "file": "lesson1-etext.html",
     "pdf": "lesson1-etext.pdf",
-    "pdfInfo": "11 pages · 0.3 MB"
+    "pdfInfo": "14 pages · 0.3 MB",
+    "fileTa": "lesson1-etext-ta.html",
+    "pdfTa": "lesson1-etext-ta.pdf",
+    "pdfInfoTa": "17 pages · 0.4 MB"
    }
   },
   {
@@ -837,7 +841,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
    "etext": {
     "file": "lesson2-etext.html",
     "pdf": "lesson2-etext.pdf",
-    "pdfInfo": "17 pages · 0.6 MB"
+    "pdfInfo": "17 pages · 0.6 MB",
+    "fileTa": "lesson2-etext-ta.html",
+    "pdfTa": "lesson2-etext-ta.pdf",
+    "pdfInfoTa": "20 pages · 0.7 MB"
    }
   }
  ],
@@ -983,8 +990,11 @@ function panelHtml(l, i, k) {
   if (k === 0) return `<div class="pair">${player(l.en, 'en', i)}${player(l.ta, 'ta', i)}</div>`;
   if (k === 1) {
     const e = l.etext || {};
-    if (!e.file && !e.pdf) return soon();
-    return `${e.file ? `<button class="dl" data-read="${i}">📖 ${tx('Read here', 'இங்கே படிக்க')}</button>` : ''}${e.pdf ? `<a class="dl alt" href="${esc(e.pdf)}" ${/^https:/.test(e.pdf) ? 'target="_blank" rel="noopener"' : 'download'}>⬇ ${tx('Download PDF', 'PDF பதிவிறக்க')}${e.pdfInfo ? ' · ' + esc(e.pdfInfo) : ''}</a>` : ''}<div class="etext-box" id="et-${i}"></div>`;
+    const L = {en: {file: e.file, pdf: e.pdf, info: e.pdfInfo, name: 'English'}, ta: {file: e.fileTa, pdf: e.pdfTa, info: e.pdfInfoTa, name: 'தமிழ்'}};
+    const show = (curLang === 'both' ? ['en', 'ta'] : [curLang]).filter(g => L[g].file || L[g].pdf);
+    if (!show.length) return soon();
+    const ext = u => /^https:/.test(u) ? 'target="_blank" rel="noopener"' : 'download';
+    return show.map(g => { const x = L[g]; return `<div class="et-row">${show.length > 1 ? `<p class="lang">${x.name}</p>` : ''}${x.file ? `<button class="dl" data-read="${i}:${g}">📖 ${g === 'ta' ? 'இங்கே படிக்க' : 'Read here'}</button>` : ''}${x.pdf ? `<a class="dl alt" href="${esc(x.pdf)}" ${ext(x.pdf)}>⬇ ${g === 'ta' ? 'PDF பதிவிறக்க' : 'Download PDF'}${x.info ? ' · ' + esc(x.info) : ''}</a>` : ''}<div class="etext-box" id="et-${i}-${g}"></div></div>`; }).join('');
   }
   if (k === 2) {
     const R = l.resources || {};
@@ -1013,7 +1023,7 @@ document.addEventListener('click', async e => {
   }
   const r = e.target.closest('button[data-read]');
   if (r) {
-    const i = +r.dataset.read, box = $('et-' + i), f = (data.lessons[i].etext || {}).file;
+    const [ri, g] = r.dataset.read.split(':'), i = +ri, et = data.lessons[i].etext || {}, box = $('et-' + i + '-' + g), f = g === 'ta' ? et.fileTa : et.file;
     if (box.dataset.loaded) { box.classList.toggle('hidden'); return; }
     box.textContent = tx('Loading…', 'ஏற்றுகிறது…').replace(/<[^>]*>/g, ' ');
     try { const res = await fetch(f); if (!res.ok) throw 0; box.innerHTML = await res.text(); box.dataset.loaded = 1; }
@@ -1077,7 +1087,7 @@ function setLang(l) {
   document.querySelectorAll('details.quiz').forEach(d => redrawQuiz(+d.dataset.i));
   document.querySelectorAll('.qs').forEach(d => { const t = document.createElement('div'); t.innerHTML = qsHtml(data.lessons[+d.dataset.i], +d.dataset.i); d.replaceWith(t.firstElementChild); });
   document.querySelectorAll('button[data-tab]').forEach(b => { const k = +b.dataset.tab.split(':')[1]; b.innerHTML = `<b>Quadrant ${QN[k][0]}</b>${tx(QN[k][1], QN[k][2])}`; });
-  document.querySelectorAll('.panel').forEach(p => { const [i, k] = p.dataset.p.split(':').map(Number); if (k === 1 || k === 2) { const box = p.querySelector('.etext-box'); const keep = box && box.dataset.loaded ? box : null; p.innerHTML = panelHtml(data.lessons[i], i, k); if (keep) p.querySelector('.etext-box').replaceWith(keep); } });
+  document.querySelectorAll('.panel').forEach(p => { const [i, k] = p.dataset.p.split(':').map(Number); if (k === 1 || k === 2) { const keep = [...p.querySelectorAll('.etext-box')].filter(x => x.dataset.loaded); p.innerHTML = panelHtml(data.lessons[i], i, k); keep.forEach(x => { const t = p.querySelector('#' + x.id); if (t) t.replaceWith(x); }); } });
   try { localStorage.setItem('lessons-lang', l); } catch (e) {}
 }
 btns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
