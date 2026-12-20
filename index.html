@@ -45,6 +45,40 @@ section.help{border-top:4px solid var(--gold);padding-top:18px;margin-top:10px}
 footer{background:var(--mar);color:#eef0e8;padding:18px 16px;font-size:15px;text-align:center}
 footer button{margin-top:10px}
 .btn{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--mar);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 14px}
+.tab{font:inherit;font-size:14px;line-height:1.2;min-height:52px;padding:6px 4px;border-radius:10px;border:2px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.tab b{font-family:Georgia,serif;font-size:13px;color:var(--gold)}
+.tab.on{background:var(--mar);border-color:var(--mar);color:#fff}.tab.on b{color:#f6e3d3}
+.panel h3.ph{font-size:20px;margin:0 0 8px}
+.dl{display:inline-block;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--terra);color:#fff;text-decoration:none;font-weight:600;margin:0 8px 8px 0}
+.dl.alt{background:transparent;color:var(--ink);border:2px solid var(--gold)}
+.dl .tq{display:inline;color:inherit;font-size:inherit;margin-left:6px}
+.tab .tq{font-size:13px;color:inherit}
+.res li{margin-bottom:10px}.res a{color:var(--terra);font-weight:600}
+.res small{display:block;color:var(--soft);font-size:15px}
+.case{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.qlist li{margin-bottom:8px}
+.assign{border:2px solid var(--gold);border-radius:10px;padding:10px 12px}
+.soon2{color:var(--soft);font-style:italic}
+.etext{max-width:760px}
+.etext .kicker{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft,#66625a);margin:0}
+.etext .et-title{font-size:30px;margin:6px 0 2px}
+.etext .et-sub{margin:0 0 10px;color:var(--soft,#66625a)}
+.etext .credit{font-size:15px;border-left:4px solid var(--gold,#b5654a);padding-left:10px}
+.etext h3{font-size:22px;margin:26px 0 6px;color:var(--mar,#6b7c5e)}
+.etext h4{font-size:18px;margin:16px 0 4px}
+.etext p,.etext li{line-height:1.6}
+.etext figure{margin:16px 0}
+.etext img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line,#e6dccb);display:block}
+.etext figcaption{font-size:14px;color:var(--soft,#66625a);margin-top:4px}
+.etext table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;display:block;overflow-x:auto}
+.etext th,.etext td{border:1px solid var(--line,#e6dccb);padding:6px 8px;text-align:left;vertical-align:top}
+.etext th{background:var(--field,#fbf7ef)}
+.etext .glance th{width:110px}
+.etext .formula{font-weight:700;text-align:center;padding:10px;border-radius:8px;background:var(--mar,#6b7c5e);color:#fff}
+.etext .note-box{border:2px solid var(--gold,#b5654a);border-radius:8px;padding:10px 12px}
+.etext .small{font-size:13px;color:var(--soft,#66625a)}
+.etext dt{font-weight:700;margin-top:8px}.etext dd{margin:0 0 0 16px}
 .quiz{margin-top:16px;border:2px solid var(--gold);border-radius:12px;background:var(--field)}
 .quiz summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px;list-style-position:inside}
 .quiz .qbody{padding:0 16px 16px}
@@ -239,7 +273,377 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     "captions": "lesson2-ta.vtt",
     "info": "10 min · 5.4 MB"
    },
-   "quiz": []
+   "quiz": [
+    {
+     "q": "What is a garment collection?",
+     "qTa": "ஆடைத் தொகுப்பு என்றால் என்ன?",
+     "opts": [
+      "Any group of garments sold in one shop",
+      "A group of garments designed around a common theme or concept",
+      "All kurtas of one colour on a shopping website",
+      "One garment made in many sizes"
+     ],
+     "optsTa": [
+      "ஒரே கடையில் விற்கப்படும் எந்த ஆடைக் குழுவும்",
+      "ஒரு பொதுவான கருப்பொருள் அல்லது கருத்தை மையமாகக் கொண்டு வடிவமைக்கப்பட்ட ஆடைகளின் குழு",
+      "ஒரு ஷாப்பிங் இணையதளத்தில் ஒரே நிறமுள்ள எல்லா குர்தாக்களும்",
+      "பல அளவுகளில் செய்யப்பட்ட ஒரே ஆடை"
+     ],
+     "ans": 1,
+     "why": "A collection is planned together around one theme, and connected through colour, fabric, silhouette and details.",
+     "whyTa": "தொகுப்பு ஒரே கருப்பொருளைச் சுற்றி ஒன்றாகத் திட்டமிடப்படுகிறது; நிறம், துணி, வடிவம், விவரங்கள் மூலம் இணைக்கப்படுகிறது."
+    },
+    {
+     "q": "Which equation sums up a cohesive collection?",
+     "qTa": "ஒருங்கிணைந்த தொகுப்பை எந்தச் சமன்பாடு விளக்குகிறது?",
+     "opts": [
+      "Unity + Variety = Harmony",
+      "Colour + Price = Sales",
+      "Fabric − Detail = Style",
+      "Variety + Variety = Collection"
+     ],
+     "optsTa": [
+      "ஒற்றுமை + வேறுபாடு = இசைவு",
+      "நிறம் + விலை = விற்பனை",
+      "துணி − விவரம் = பாணி",
+      "வேறுபாடு + வேறுபாடு = தொகுப்பு"
+     ],
+     "ans": 0,
+     "why": "Unity keeps the family look; variety makes each piece worth having. Together they give harmony.",
+     "whyTa": "ஒற்றுமை குடும்பத் தோற்றத்தைத் தக்கவைக்கிறது; வேறுபாடு ஒவ்வொரு ஆடையையும் சிறப்பாக்குகிறது. இரண்டும் சேர்ந்து இசைவு தருகின்றன."
+    },
+    {
+     "q": "How is a collection different from a category?",
+     "qTa": "தொகுப்பு, வகையிலிருந்து (கேட்டகரி) எப்படி வேறுபடுகிறது?",
+     "opts": [
+      "There is no difference",
+      "A category is always bigger",
+      "A collection is designed together around one theme; a category only sorts garments",
+      "A category has only one colour"
+     ],
+     "optsTa": [
+      "எந்த வேறுபாடும் இல்லை",
+      "வகை எப்போதும் பெரியது",
+      "தொகுப்பு ஒரே கருப்பொருளில் ஒன்றாக வடிவமைக்கப்படுகிறது; வகை ஆடைகளை வரிசைப்படுத்த மட்டுமே",
+      "வகைக்கு ஒரே ஒரு நிறம் மட்டுமே"
+     ],
+     "ans": 2,
+     "why": "On shopping sites a 'collection' is often just a filter. A design collection is planned together.",
+     "whyTa": "ஷாப்பிங் தளங்களில் 'கலெக்ஷன்' என்பது பெரும்பாலும் வடிகட்டி மட்டுமே. வடிவமைப்புத் தொகுப்பு ஒன்றாகத் திட்டமிடப்படுகிறது."
+    },
+    {
+     "q": "How many images should you collect for a mood board before sketching?",
+     "qTa": "வரைவதற்கு முன் மூட் போர்டுக்கு எத்தனை படங்களைச் சேகரிக்க வேண்டும்?",
+     "opts": [
+      "2 to 3",
+      "15 to 20",
+      "50 to 60",
+      "As many as possible"
+     ],
+     "optsTa": [
+      "2 முதல் 3",
+      "15 முதல் 20",
+      "50 முதல் 60",
+      "முடிந்த அளவு அதிகம்"
+     ],
+     "ans": 1,
+     "why": "Fifteen to twenty images that tell one clear picture story, not random images.",
+     "whyTa": "ஒரே தெளிவான படக்கதையைச் சொல்லும் பதினைந்து முதல் இருபது படங்கள்; சீரற்ற படங்கள் அல்ல."
+    },
+    {
+     "q": "What inspired the Terracotta Courtyard collection?",
+     "qTa": "டெரகோட்டா கோர்ட்யார்ட் தொகுப்புக்கு எது உத்வேகம்?",
+     "opts": [
+      "The sea and beaches",
+      "City lights at night",
+      "Temple courtyards: arches, carved doors, marigolds and brass",
+      "Snow and mountains"
+     ],
+     "optsTa": [
+      "கடலும் கடற்கரையும்",
+      "இரவு நகர விளக்குகள்",
+      "கோவில் முற்றங்கள்: வளைவுகள், செதுக்கிய கதவுகள், சாமந்திப் பூக்கள், பித்தளை",
+      "பனியும் மலைகளும்"
+     ],
+     "ans": 2,
+     "why": "The temple courtyard gave the warm terracotta, ivory and deep teal colours.",
+     "whyTa": "கோவில் முற்றம் வெதுவெதுப்பான டெரகோட்டா, தந்த நிறம், அடர் டீல் நிறங்களைத் தந்தது."
+    },
+    {
+     "q": "Which colour sets the identity of a collection?",
+     "qTa": "தொகுப்பின் அடையாளத்தை எந்த நிறம் அமைக்கிறது?",
+     "opts": [
+      "Accent colour",
+      "Supporting colour",
+      "Dominant colour",
+      "Lining colour"
+     ],
+     "optsTa": [
+      "அழுத்த நிறம் (அக்சென்ட்)",
+      "துணை நிறம்",
+      "முதன்மை நிறம் (டாமினன்ட்)",
+      "லைனிங் நிறம்"
+     ],
+     "ans": 2,
+     "why": "The dominant colour appears most and establishes the visual identity. In our example it is terracotta.",
+     "whyTa": "முதன்மை நிறம் அதிகம் தோன்றி காட்சி அடையாளத்தை அமைக்கிறது. நம் எடுத்துக்காட்டில் அது டெரகோட்டா."
+    },
+    {
+     "q": "In Terracotta Courtyard, which colour is the accent?",
+     "qTa": "டெரகோட்டா கோர்ட்யார்டில் அழுத்த நிறம் எது?",
+     "opts": [
+      "Terracotta",
+      "Ivory",
+      "Deep teal",
+      "Black"
+     ],
+     "optsTa": [
+      "டெரகோட்டா",
+      "தந்த நிறம் (ஐவரி)",
+      "அடர் டீல்",
+      "கருப்பு"
+     ],
+     "ans": 2,
+     "why": "Terracotta is dominant, ivory is supporting, and deep teal is the accent.",
+     "whyTa": "டெரகோட்டா முதன்மை, ஐவரி துணை, அடர் டீல் அழுத்த நிறம்."
+    },
+    {
+     "q": "What does the 60:30:10 colour guide describe?",
+     "qTa": "60:30:10 நிற வழிகாட்டி எதைக் குறிக்கிறது?",
+     "opts": [
+      "An exact rule for every single garment",
+      "The approximate colour balance of the whole collection",
+      "The price of each garment",
+      "The number of garments in each colour"
+     ],
+     "optsTa": [
+      "ஒவ்வொரு ஆடைக்குமான கட்டாய விதி",
+      "முழுத் தொகுப்பின் தோராயமான நிறச் சமநிலை",
+      "ஒவ்வொரு ஆடையின் விலை",
+      "ஒவ்வொரு நிறத்திலும் உள்ள ஆடைகளின் எண்ணிக்கை"
+     ],
+     "ans": 1,
+     "why": "It is an approximate guideline for the whole collection, so Look 4 can be fully teal and teal is still the accent.",
+     "whyTa": "இது முழுத் தொகுப்புக்கான தோராயமான வழிகாட்டி. அதனால் Look 4 முழுவதும் டீல் ஆக இருந்தாலும் டீல் அழுத்த நிறமாகவே இருக்கிறது."
+    },
+    {
+     "q": "Which is the fabric family of Terracotta Courtyard?",
+     "qTa": "டெரகோட்டா கோர்ட்யார்டின் துணிக் குடும்பம் எது?",
+     "opts": [
+      "Silk",
+      "Wool",
+      "Cotton",
+      "Polyester"
+     ],
+     "optsTa": [
+      "பட்டு",
+      "கம்பளி",
+      "பருத்தி",
+      "பாலியெஸ்டர்"
+     ],
+     "ans": 2,
+     "why": "Handloom cotton, cotton mulmul, khadi cotton and cotton cambric: four cottons, one family.",
+     "whyTa": "கைத்தறிப் பருத்தி, பருத்தி மல்மல், காதி பருத்தி, பருத்தி கேம்ப்ரிக்: நான்கு பருத்திகள், ஒரே குடும்பம்."
+    },
+    {
+     "q": "Which is NOT a good way to create variety in a collection?",
+     "qTa": "தொகுப்பில் வேறுபாட்டை உருவாக்க எது சரியான வழி அல்ல?",
+     "opts": [
+      "Changing the silhouette",
+      "Changing the sleeves",
+      "Changing the colour outside the colour story",
+      "Changing the neckline or collar"
+     ],
+     "optsTa": [
+      "வடிவத்தை மாற்றுதல்",
+      "கைகளை மாற்றுதல்",
+      "நிறக் கதைக்கு வெளியே நிறத்தை மாற்றுதல்",
+      "கழுத்து அல்லது காலரை மாற்றுதல்"
+     ],
+     "ans": 2,
+     "why": "Changing the colour just to create variety breaks the collection.",
+     "whyTa": "வேறுபாட்டிற்காக மட்டும் நிறத்தை மாற்றினால் தொகுப்பு உடைந்துவிடும்."
+    },
+    {
+     "q": "Which cotton is used for Look 2, the A-line kurta?",
+     "qTa": "Look 2, ஏ-லைன் குர்தாவுக்கு எந்தப் பருத்தி பயன்படுத்தப்படுகிறது?",
+     "opts": [
+      "Cotton mulmul",
+      "Khadi cotton",
+      "Cotton cambric",
+      "Handloom cotton"
+     ],
+     "optsTa": [
+      "பருத்தி மல்மல்",
+      "காதி பருத்தி",
+      "பருத்தி கேம்ப்ரிக்",
+      "கைத்தறிப் பருத்தி"
+     ],
+     "ans": 0,
+     "why": "Soft, fine cotton mulmul flows well with the A-line shape.",
+     "whyTa": "மென்மையான, மெல்லிய பருத்தி மல்மல் ஏ-லைன் வடிவத்துடன் அழகாகப் பாய்கிறது."
+    },
+    {
+     "q": "What is a toile?",
+     "qTa": "டுவால் (toile) என்றால் என்ன?",
+     "opts": [
+      "The final garment for sale",
+      "A trial garment in inexpensive fabric to test fit",
+      "A type of embroidery",
+      "A price list for buyers"
+     ],
+     "optsTa": [
+      "விற்பனைக்கான இறுதி ஆடை",
+      "பொருத்தத்தைச் சோதிக்க மலிவான துணியில் செய்யும் சோதனை ஆடை",
+      "ஒரு வகை எம்பிராய்டரி",
+      "வாங்குபவர்களுக்கான விலைப் பட்டியல்"
+     ],
+     "ans": 1,
+     "why": "The toile checks fit and construction before the real sample is made.",
+     "whyTa": "உண்மையான மாதிரி செய்வதற்கு முன் பொருத்தத்தையும் தையலையும் டுவால் சோதிக்கிறது."
+    },
+    {
+     "q": "Which document tells a manufacturer exactly how to make a garment?",
+     "qTa": "ஒரு ஆடையை எப்படிச் செய்ய வேண்டும் என்று உற்பத்தியாளருக்கு எந்த ஆவணம் துல்லியமாகச் சொல்கிறது?",
+     "opts": [
+      "Mood board",
+      "Lookbook",
+      "Specification sheet (tech pack)",
+      "Concept statement"
+     ],
+     "optsTa": [
+      "மூட் போர்டு",
+      "லுக்புக்",
+      "விவரக்குறிப்புத் தாள் (டெக் பேக்)",
+      "கருத்து அறிக்கை"
+     ],
+     "ans": 2,
+     "why": "It holds drawings, measurements with tolerances, fabric, trims and construction notes.",
+     "whyTa": "இதில் வரைபடங்கள், அளவுகள், துணி, டிரிம்கள், தையல் குறிப்புகள் உள்ளன."
+    },
+    {
+     "q": "Which document shows buyers each style with colours, sizes and price?",
+     "qTa": "ஒவ்வொரு பாணியையும் நிறங்கள், அளவுகள், விலையுடன் வாங்குபவர்களுக்குக் காட்டும் ஆவணம் எது?",
+     "opts": [
+      "Line sheet",
+      "Toile",
+      "Mood board",
+      "Range of swatches"
+     ],
+     "optsTa": [
+      "லைன் ஷீட்",
+      "டுவால்",
+      "மூட் போர்டு",
+      "துணி மாதிரிகள்"
+     ],
+     "ans": 0,
+     "why": "A line sheet is a simple selling document for buyers.",
+     "whyTa": "லைன் ஷீட் என்பது வாங்குபவர்களுக்கான எளிய விற்பனை ஆவணம்."
+    }
+   ],
+   "questions": {
+    "short": [
+     {
+      "q": "Define a garment collection and name four ways its pieces are connected.",
+      "qTa": "ஆடைத் தொகுப்பை வரையறுத்து, அதன் ஆடைகள் இணைக்கப்படும் நான்கு வழிகளைக் குறிப்பிடுக."
+     },
+     {
+      "q": "Explain the difference between a collection and a category, with one example.",
+      "qTa": "தொகுப்புக்கும் வகைக்கும் உள்ள வேறுபாட்டை ஒரு எடுத்துக்காட்டுடன் விளக்குக."
+     },
+     {
+      "q": "What are the dominant, supporting and accent colours? Give their roles in Terracotta Courtyard.",
+      "qTa": "முதன்மை, துணை, அழுத்த நிறங்கள் என்றால் என்ன? டெரகோட்டா கோர்ட்யார்டில் அவற்றின் பங்கைக் கூறுக."
+     },
+     {
+      "q": "Why is 60:30:10 called a guideline and not a rule?",
+      "qTa": "60:30:10 ஏன் விதி அல்ல, வழிகாட்டி என்று அழைக்கப்படுகிறது?"
+     },
+     {
+      "q": "List any six items found on a specification sheet.",
+      "qTa": "விவரக்குறிப்புத் தாளில் காணப்படும் ஏதேனும் ஆறு விவரங்களைப் பட்டியலிடுக."
+     }
+    ],
+    "long": [
+     {
+      "q": "Describe the six stages of garment collection development, using the Terracotta Courtyard collection as your example.",
+      "qTa": "டெரகோட்டா கோர்ட்யார்ட் தொகுப்பை எடுத்துக்காட்டாகக் கொண்டு, ஆடைத் தொகுப்பு உருவாக்கத்தின் ஆறு நிலைகளை விவரிக்கவும்."
+     },
+     {
+      "q": "\"Unity plus variety equals harmony.\" Discuss how a designer creates unity and variety through colour, fabric, silhouette, sleeves and details.",
+      "qTa": "\"ஒற்றுமை + வேறுபாடு = இசைவு.\" நிறம், துணி, வடிவம், கைகள், விவரங்கள் மூலம் வடிவமைப்பாளர் ஒற்றுமையையும் வேறுபாட்டையும் எப்படி உருவாக்குகிறார் என்பதை விவாதிக்கவும்."
+     },
+     {
+      "q": "Explain how a collection is evaluated, sampled and presented, from line-up to line sheet.",
+      "qTa": "லைன்-அப் முதல் லைன் ஷீட் வரை, ஒரு தொகுப்பு எப்படி மதிப்பிடப்பட்டு, மாதிரி செய்யப்பட்டு, வழங்கப்படுகிறது என்பதை விளக்கவும்."
+     }
+    ],
+    "assignment": {
+     "q": "Plan your own 4-look cotton kurta collection. Choose one inspiration and write a concept statement. Make a mood board of 15 to 20 images, a colour story with dominant, supporting and accent colours, and a fabric board with four cottons. Draw a line-up of the four looks and fill in a range plan table. Finally, prepare a simple specification sheet for one look.",
+     "qTa": "உங்கள் சொந்த 4 ஆடைகள் கொண்ட பருத்தி குர்தா தொகுப்பைத் திட்டமிடுங்கள். ஒரு உத்வேகத்தைத் தேர்ந்தெடுத்து கருத்து அறிக்கை எழுதுங்கள். 15 முதல் 20 படங்களுடன் மூட் போர்டு, முதன்மை, துணை, அழுத்த நிறங்களுடன் நிறக் கதை, நான்கு பருத்திகளுடன் துணிப் பலகை தயாரியுங்கள். நான்கு ஆடைகளின் லைன்-அப் வரைந்து, ரேஞ்ச் பிளான் அட்டவணையை நிரப்புங்கள். இறுதியாக, ஒரு ஆடைக்கு எளிய விவரக்குறிப்புத் தாள் தயாரியுங்கள்."
+    }
+   },
+   "resources": {
+    "links": [
+     {
+      "t": "Fashion Design Development (INFLIBNET e-book chapter)",
+      "url": "https://ebooks.inflibnet.ac.in/hsp07/chapter/fashion-design-development/",
+      "note": "Free Indian e-text on product development stages, design briefs and tech packs."
+     },
+     {
+      "t": "Indian textiles (V&A Museum)",
+      "url": "https://www.vam.ac.uk/articles/indian-textiles",
+      "note": "How India's fibres, dyes and textile crafts shaped history and fashion."
+     },
+     {
+      "t": "Indian Textiles: Nature & Making (Google Arts & Culture, V&A)",
+      "url": "https://artsandculture.google.com/story/YAUROUQuPAXOJw",
+      "note": "Illustrated story on dyeing, weaving, printing and embroidery. Good for mood board research."
+     },
+     {
+      "t": "Indian Textiles: Trade and Production (The Met)",
+      "url": "https://www.metmuseum.org/essays/indian-textiles-trade-and-production",
+      "note": "Museum essay on Indian cotton, silk and wool, and how they were made and traded."
+     },
+     {
+      "t": "We Wear Culture (Google Arts & Culture)",
+      "url": "https://artsandculture.google.com/project/fashion",
+      "note": "Stories on fashion history, craft and designers from museums around the world."
+     },
+     {
+      "t": "The Costume Institute (The Met)",
+      "url": "https://www.metmuseum.org/about-the-met/collection-areas/the-costume-institute",
+      "note": "A major museum fashion collection to browse for inspiration."
+     },
+     {
+      "t": "Certificate in Fashion Design (IGNOU)",
+      "url": "https://www.ignou.ac.in/schools/programme/CFDE",
+      "note": "Open-university programme for further study in fashion design."
+     }
+    ],
+    "books": [
+     "Renfrew, E., & Renfrew, C. (2009). Basics Fashion Design 04: Developing a Collection. AVA Publishing.",
+     "Seivewright, S. (2012). Basics Fashion Design 01: Research and Design (2nd ed.). AVA Publishing.",
+     "Sorger, R., & Udale, J. (2017). The Fundamentals of Fashion Design (3rd ed.). Bloomsbury.",
+     "Faerm, S. (2010). Fashion Design Course: Principles, Practice and Techniques. Barron's Educational Series.",
+     "Keiser, S. J., Vandermar, D. B., & Garner, M. B. (2017). Beyond Design: The Synergy of Apparel Product Development (4th ed.). Fairchild Books."
+    ],
+    "cases": [
+     {
+      "t": "Case study 1: A weavers' group plans a summer range",
+      "p": "A small handloom cotton weavers' group wants to sell to college students. Instead of weaving many unrelated designs, they choose one theme, 'monsoon fields', and a colour story of leaf green (dominant), off-white (supporting) and mustard (accent). They make six tops and kurtas in two cotton weights, with the same narrow border on every piece. Think: where does the unity come from, and where does the variety come from?"
+     },
+     {
+      "t": "Case study 2: A student's final-year capsule",
+      "p": "A student designs eight looks inspired by her grandmother's kolam drawings. At the line-up review, the jury finds two looks in bright purple that do not appear on her mood board, and three looks with the same silhouette. Think: which two problems from this module did she meet, and how should she edit the collection?"
+     }
+    ]
+   },
+   "etext": {
+    "file": "lesson2-etext.html",
+    "pdf": "lesson2-etext.pdf",
+    "pdfInfo": "17 pages · 0.6 MB"
+   }
   }
  ]
 }</script><!--/DATA-->
@@ -364,6 +768,58 @@ function redrawQuiz(i) {
   old.replaceWith(t.firstElementChild);
 }
 
+
+/* four quadrants */
+const tabNow = {};
+const QN = [['I','Video','வீடியோ'],['II','Read','படிக்க'],['III','Resources','வளங்கள்'],['IV','Test yourself','சுய மதிப்பீடு']];
+function soon() { return `<p class="soon2">${tx('Coming soon.', 'விரைவில் வரும்.')}</p>`; }
+function qsHtml(l, i) {
+  const Q = l.questions || {};
+  const list = (a, h, hTa) => Array.isArray(a) && a.length ? `<h3 class="ph">${tx(h, hTa)}</h3><ol class="qlist">${a.map(q => `<li>${tx(q.q, q.qTa)}</li>`).join('')}</ol>` : '';
+  const as = Q.assignment && Q.assignment.q ? `<h3 class="ph">${tx('Assignment', 'ஒப்படைப்பு')}</h3><div class="assign">${tx(Q.assignment.q, Q.assignment.qTa)}</div>` : '';
+  return `<div class="qs" data-i="${i}">${list(Q.short, 'Short-answer questions', 'சிறு வினாக்கள்')}${list(Q.long, 'Long-answer questions', 'நெடு வினாக்கள்')}${as}</div>`;
+}
+function panelHtml(l, i, k) {
+  if (k === 0) return `<div class="pair">${player(l.en, 'en', i)}${player(l.ta, 'ta', i)}</div>`;
+  if (k === 1) {
+    const e = l.etext || {};
+    if (!e.file && !e.pdf) return soon();
+    return `${e.file ? `<button class="dl" data-read="${i}">📖 ${tx('Read here', 'இங்கே படிக்க')}</button>` : ''}${e.pdf ? `<a class="dl alt" href="${esc(e.pdf)}" download>⬇ ${tx('Download PDF', 'PDF பதிவிறக்க')}${e.pdfInfo ? ' · ' + esc(e.pdfInfo) : ''}</a>` : ''}<div class="etext-box" id="et-${i}"></div>`;
+  }
+  if (k === 2) {
+    const R = l.resources || {};
+    const links = (R.links || []).filter(x => safeUrl(x.url));
+    if (!links.length && !(R.books || []).length && !(R.cases || []).length) return soon();
+    return `${links.length ? `<h3 class="ph">${tx('Websites', 'இணையதளங்கள்')}</h3><ul class="res">${links.map(x => `<li><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.t)}</a><small>${esc(x.note)}</small></li>`).join('')}</ul>` : ''}
+      ${(R.books || []).length ? `<h3 class="ph">${tx('Books to read', 'படிக்க வேண்டிய நூல்கள்')}</h3><ul class="res">${R.books.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+      ${(R.cases || []).length ? `<h3 class="ph">${tx('Case studies', 'நிகழ்வு ஆய்வுகள்')}</h3>${R.cases.map(c => `<div class="case"><b>${esc(c.t)}</b><p style="margin:4px 0 0">${esc(c.p)}</p></div>`).join('')}` : ''}`;
+  }
+  const qz = quizHtml(l, i), qs = qsHtml(l, i);
+  return qz || (l.questions && (l.questions.short || l.questions.long)) ? qz + qs : soon();
+}
+function quadrants(l, i) {
+  const t = tabNow[i] || 0;
+  return `<div class="tabs" role="tablist">${QN.map((n, k) => `<button class="tab${k === t ? ' on' : ''}" role="tab" aria-selected="${k === t}" data-tab="${i}:${k}"><b>${n[0]}</b>${tx(n[1], n[2])}</button>`).join('')}</div>
+    ${QN.map((n, k) => `<div class="panel${k === t ? '' : ' hidden'}" data-p="${i}:${k}">${panelHtml(l, i, k)}</div>`).join('')}`;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button[data-tab]');
+  if (b) {
+    const [i, k] = b.dataset.tab.split(':').map(Number); tabNow[i] = k;
+    document.querySelectorAll(`button[data-tab^="${i}:"]`).forEach(x => { const on = x.dataset.tab === i + ':' + k; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+    document.querySelectorAll(`[data-p^="${i}:"]`).forEach(x => x.classList.toggle('hidden', x.dataset.p !== i + ':' + k));
+    if (k !== 0) document.querySelectorAll(`[data-p="${i}:0"] video`).forEach(v => v.pause());
+    return;
+  }
+  const r = e.target.closest('button[data-read]');
+  if (r) {
+    const i = +r.dataset.read, box = $('et-' + i), f = (data.lessons[i].etext || {}).file;
+    if (box.dataset.loaded) { box.classList.toggle('hidden'); return; }
+    box.textContent = tx('Loading…', 'ஏற்றுகிறது…').replace(/<[^>]*>/g, ' ');
+    try { const res = await fetch(f); if (!res.ok) throw 0; box.innerHTML = await res.text(); box.dataset.loaded = 1; }
+    catch (err) { box.textContent = 'Could not load the reading. Please check your internet and try again.'; }
+  }
+});
 function render() {
   $('who').textContent = data.teacher || '';
   $('ttl').textContent = data.title || '';
@@ -375,8 +831,7 @@ function render() {
       <span class="num">Lesson ${i + 1} · பாடம் ${i + 1}</span>
       <h2>${esc(l.title)}</h2>
       <p class="ta">${esc(l.tamil)}</p>
-      <div class="pair">${player(l.en, 'en', i)}${player(l.ta, 'ta', i)}</div>
-      ${quizHtml(l, i)}
+      ${quadrants(l, i)}
       <label class="done"><input type="checkbox" data-k="${esc(key(l))}" ${store[key(l)] ? 'checked' : ''}> I have finished this lesson · முடித்துவிட்டேன்</label>
     </article>`).join('') : '<p>Lessons are coming soon.</p>';
   setLang(curLang);
@@ -419,6 +874,9 @@ function setLang(l) {
   btns.forEach(b => b.classList.toggle('on', b.dataset.l === l));
   document.querySelectorAll('.v').forEach(v => v.classList.toggle('hidden', l !== 'both' && v.dataset.lang !== l));
   document.querySelectorAll('details.quiz').forEach(d => redrawQuiz(+d.dataset.i));
+  document.querySelectorAll('.qs').forEach(d => { const t = document.createElement('div'); t.innerHTML = qsHtml(data.lessons[+d.dataset.i], +d.dataset.i); d.replaceWith(t.firstElementChild); });
+  document.querySelectorAll('button[data-tab]').forEach(b => { const k = +b.dataset.tab.split(':')[1]; b.innerHTML = `<b>${QN[k][0]}</b>${tx(QN[k][1], QN[k][2])}`; });
+  document.querySelectorAll('.panel').forEach(p => { const [i, k] = p.dataset.p.split(':').map(Number); if (k === 1 || k === 2) { const box = p.querySelector('.etext-box'); const keep = box && box.dataset.loaded ? box : null; p.innerHTML = panelHtml(data.lessons[i], i, k); if (keep) p.querySelector('.etext-box').replaceWith(keep); } });
   try { localStorage.setItem('lessons-lang', l); } catch (e) {}
 }
 btns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
