@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fashion design lessons</title>
+<meta name="claude:search" content="A free, phone-friendly lesson app for fashion design students. Each lesson has an English video and a Tamil video side by side, with captions, plus YouTube links for newer lessons. Each lesson can have a short multiple-choice quiz in both languages with instant feedback and a score. Students can mark lessons as done and add the page to their phone's home screen;  Maroon and gold, like a printed course book.">
+<meta name="theme-color" content="#6e1a26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#1b1012);--card:light-dark(#ffffff,#2a191c);--ink:light-dark(#2a1418,#f6ece6);--soft:light-dark(#6b5559,#c9b6b0);--line:light-dark(#eadfd2,#4a3034);--field:light-dark(#fffaf2,#1f1315);--mar:#6e1a26;--gold:#d4a72c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Mukta Malar",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--mar);color:#fff6ea;padding:28px 16px 30px;border-bottom:6px solid var(--gold)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+.who{margin:0;color:var(--gold);font-weight:600;font-size:17px}
+h1{margin:4px 0 6px;font-size:clamp(32px,7vw,48px);line-height:1.05;font-weight:800}
+.ta{font-weight:600}
+header p{margin:0;max-width:60ch;color:#f3dfd6}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.bar a,.bar button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:#fff6ea;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.bar .on{background:var(--gold);color:#2a1418;font-weight:600}
+main{padding:22px 0 40px}
+h2{font-size:26px;line-height:1.15;margin:0 0 4px}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin:0 0 22px}
+.num{display:inline-block;background:var(--mar);color:#fff6ea;border-radius:8px;padding:0 10px;font-weight:600;font-size:15px;margin-bottom:6px}
+.lesson h2 + .ta{color:var(--soft);margin:0 0 14px;font-size:17px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.lang{font-weight:600;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lang small{font-weight:400;color:var(--soft);font-size:14px}
+video{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;display:block}
+.yt{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;aspect-ratio:16/9;border-radius:10px;background:var(--mar);color:#fff6ea;text-decoration:none;font-weight:600;text-align:center;padding:12px}
+.yt svg{width:64px;height:46px}
+.soon{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border-radius:10px;border:2px dashed var(--line);color:var(--soft);text-align:center;padding:12px}
+.done{margin-top:14px;display:flex;align-items:center;gap:10px;font-size:16px;min-height:44px;cursor:pointer}
+.done input{width:24px;height:24px;accent-color:var(--mar)}
+.hidden{display:none!important}
+section.help{border-top:4px solid var(--gold);padding-top:18px;margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.steps h3{margin:0 0 6px;font-size:19px}
+.steps ol{margin:0;padding-inline-start:22px}
+footer{background:var(--mar);color:#f3dfd6;padding:18px 16px;font-size:15px;text-align:center}
+footer button{margin-top:10px}
+.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--mar);background:var(--card);color:var(--ink);cursor:pointer}
+.quiz{margin-top:16px;border:2px solid var(--gold);border-radius:12px;background:var(--field)}
+.quiz summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px;list-style-position:inside}
+.quiz .qbody{padding:0 16px 16px}
+.q{border-top:1px solid var(--line);padding:14px 0 4px}
+.q p{margin:0 0 8px;font-weight:600}
+.tq{display:block;font-weight:400;color:var(--soft);font-size:16px}
+.opt{display:block;width:100%;text-align:start;font:inherit;font-size:16px;min-height:44px;margin:0 0 8px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opt .tq{font-size:15px}
+.opt.right{border:2px solid #2e7d32;background:light-dark(#e8f5e9,#183a1d)}
+.opt.wrong{border:2px solid #b3261e;background:light-dark(#fdecea,#3d1714)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.fb{margin:2px 0 8px;font-size:15px}
+.fb b.ok{color:light-dark(#2e7d32,#7fd18a)}.fb b.no{color:light-dark(#b3261e,#ff8a80)}
+.score{margin-top:12px;padding:12px;border-radius:10px;background:var(--mar);color:#fff6ea;font-weight:600;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,video:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<!--DATA--><script type="application/json" id="data">{
+ "teacher": "S Lakshmi Manokari",
+ "title": "Fashion design lessons",
+ "titleTa": "ஃபேஷன் டிசைன் பாடங்கள்",
+ "intro": "Video lessons in English and Tamil. Tap a video to play it. Nothing downloads until you press play.",
+ "lessons": [
+  {
+   "title": "What is a collection, and why research it?",
+   "tamil": "தொகுப்பு (கலெக்ஷன்) என்றால் என்ன? வடிவமைப்பதற்கு முன் ஏன் ஆய்வு செய்கிறோம்?",
+   "en": {
+    "youtube": "",
+    "file": "lesson1-en.mp4",
+    "poster": "lesson1-en.jpg",
+    "captions": "lesson1-en.vtt",
+    "info": "4 min · 2.1 MB"
+   },
+   "ta": {
+    "youtube": "",
+    "file": "lesson1-ta.mp4",
+    "poster": "lesson1-ta.jpg",
+    "captions": "lesson1-ta.vtt",
+    "info": "5 min · 2.3 MB"
+   },
+   "quiz": [
+    {
+     "q": "Which sentence best describes a collection?",
+     "qTa": "தொகுப்பு என்பதை எது சரியாக விளக்குகிறது?",
+     "opts": [
+      "A pile of best-selling garments",
+      "A family of pieces designed together",
+      "Twelve garments in different themes",
+      "One garment made in many colours"
+     ],
+     "optsTa": [
+      "அதிகம் விற்கும் ஆடைகளின் குவியல்",
+      "ஒன்றாக வடிவமைக்கப்பட்ட ஆடைகளின் குடும்பம்",
+      "வெவ்வேறு கருப்பொருள்களில் பன்னிரண்டு ஆடைகள்",
+      "பல நிறங்களில் செய்த ஒரே ஆடை"
+     ],
+     "ans": 1,
+     "why": "The pieces share one theme, one customer and one colour and fabric story, so buyers can mix and match them.",
+     "whyTa": "ஆடைகள் ஒரே கருப்பொருள், ஒரே வாடிக்கையாளர், ஒரே நிறம் மற்றும் துணிக் கதையைப் பகிர்கின்றன. அதனால் அவற்றைக் கலந்து பொருத்தி அணியலாம்."
+    },
+    {
+     "q": "What does \"one customer\" mean?",
+     "qTa": "\"ஒரே வாடிக்கையாளர்\" என்பதன் பொருள் என்ன?",
+     "opts": [
+      "One single person who buys",
+      "The designer herself",
+      "One target group of similar buyers",
+      "The shop owner"
+     ],
+     "optsTa": [
+      "வாங்கும் ஒரே ஒரு நபர்",
+      "வடிவமைப்பாளர் தானே",
+      "ஒத்த வாங்குபவர்களின் ஒரு இலக்குக் குழு",
+      "கடை உரிமையாளர்"
+     ],
+     "ans": 2,
+     "why": "It means thousands of buyers who share the same age, lifestyle, needs and budget.",
+     "whyTa": "ஒரே வயது, வாழ்க்கைமுறை, தேவைகள், செலவுத் திறன் கொண்ட ஆயிரக்கணக்கான வாங்குபவர்களைக் குறிக்கிறது."
+    },
+    {
+     "q": "Why do designers use a persona like Meera?",
+     "qTa": "மீரா போன்ற பர்சோனாவை வடிவமைப்பாளர்கள் ஏன் பயன்படுத்துகிறார்கள்?",
+     "opts": [
+      "She gives the target group one face, so it is easy to picture",
+      "She is a famous model",
+      "She buys every piece in the collection",
+      "She decides the fabric price"
+     ],
+     "optsTa": [
+      "இலக்குக் குழுவை எளிதாகக் கற்பனை செய்ய அதற்கு ஒரு முகம் தருகிறாள்",
+      "அவள் ஒரு பிரபல மாடல்",
+      "தொகுப்பின் எல்லா ஆடைகளையும் அவள் வாங்குகிறாள்",
+      "துணியின் விலையை அவள் முடிவு செய்கிறாள்"
+     ],
+     "ans": 0,
+     "why": "A crowd is hard to picture. Ask: would Meera wear this to work on Monday?",
+     "whyTa": "ஒரு கூட்டத்தைக் கற்பனை செய்வது கடினம். கேளுங்கள்: திங்கள்கிழமை அலுவலகத்திற்கு மீரா இதை அணிவாளா?"
+    },
+    {
+     "q": "In Gopuram Modern, which group earns steady sales?",
+     "qTa": "கோபுரம் மாடர்ன் தொகுப்பில் எந்தக் குழு சீரான விற்பனையைத் தருகிறது?",
+     "opts": [
+      "The 2 statement pieces",
+      "The 6 fashion styles",
+      "All groups equally",
+      "The 4 core styles"
+     ],
+     "optsTa": [
+      "இரண்டு சிறப்பு ஆடைகள்",
+      "ஆறு ஃபேஷன் வடிவங்கள்",
+      "எல்லாக் குழுக்களும் சமமாக",
+      "நான்கு அடிப்படை வடிவங்கள்"
+     ],
+     "ans": 3,
+     "why": "Core styles are safe and easy to wear. They sell steadily and pay the bills.",
+     "whyTa": "அடிப்படை வடிவங்கள் பாதுகாப்பானவை, அணிய எளிதானவை. இவை சீராக விற்பனையாகி வருமானத்தைத் தருகின்றன."
+    },
+    {
+     "q": "What is the job of the 2 statement pieces?",
+     "qTa": "இரண்டு சிறப்பு ஆடைகளின் வேலை என்ன?",
+     "opts": [
+      "They are the cheapest pieces",
+      "They are bold showpieces that pull people in",
+      "They are everyday office basics",
+      "They use up leftover fabric"
+     ],
+     "optsTa": [
+      "அவை மிக மலிவான ஆடைகள்",
+      "மக்களை ஈர்க்கும் கண்கவர் விளம்பர ஆடைகள்",
+      "தினமும் அலுவலகத்திற்கு அணியும் அடிப்படை ஆடைகள்",
+      "மீதமுள்ள துணியைப் பயன்படுத்த"
+     ],
+     "ans": 1,
+     "why": "They are for the campaign. They draw attention even if fewer of them are bought.",
+     "whyTa": "இவை விளம்பரத்திற்கானவை. குறைவாக விற்பனையானாலும் மக்களை ஈர்க்கின்றன."
+    },
+    {
+     "q": "Which reason for research stops you from copying another brand?",
+     "qTa": "ஆய்வின் எந்தக் காரணம் மற்றொரு பிராண்டை நகலெடுப்பதிலிருந்து உங்களைத் தடுக்கிறது?",
+     "opts": [
+      "Know the customer",
+      "Find the gap",
+      "Stay original",
+      "Avoid costly mistakes"
+     ],
+     "optsTa": [
+      "வாடிக்கையாளரை அறிதல்",
+      "இடைவெளியைக் கண்டறிதல்",
+      "அசலாக இருத்தல்",
+      "செலவுத் தவறுகளைத் தவிர்த்தல்"
+     ],
+     "ans": 2,
+     "why": "Inspiration is fine, but copying is not. Build your own idea and credit every source.",
+     "whyTa": "உத்வேகம் பெறலாம், ஆனால் நகலெடுக்கக் கூடாது. சொந்த யோசனையை உருவாக்கி, ஒவ்வொரு ஆதாரத்திற்கும் மதிப்பளியுங்கள்."
+    },
+    {
+     "q": "Why check fabric, cost and price before you make a sample?",
+     "qTa": "மாதிரி தயாரிப்பதற்கு முன் துணி, செலவு, விலையை ஏன் சரிபார்க்க வேண்டும்?",
+     "opts": [
+      "To copy what other shops sell",
+      "To make more statement pieces",
+      "A mistake on paper costs nothing, but a mistake in cloth costs a lot",
+      "It is not needed"
+     ],
+     "optsTa": [
+      "மற்ற கடைகள் விற்பதை நகலெடுக்க",
+      "அதிக சிறப்பு ஆடைகள் செய்ய",
+      "காகிதத்தில் செய்யும் தவறுக்குச் செலவில்லை; துணியில் செய்யும் தவறுக்கு அதிகச் செலவு",
+      "அது தேவையில்லை"
+     ],
+     "ans": 2,
+     "why": "This is reason five: avoid costly mistakes.",
+     "whyTa": "இது ஐந்தாவது காரணம்: செலவுத் தவறுகளைத் தவிர்த்தல்."
+    }
+   ]
+  }
+ ]
+}</script><!--/DATA-->
+<header>
+  <div class="wrap">
+    <p class="who" id="who"></p>
+    <h1 id="ttl"></h1>
+    <p class="ta" id="ttlta"></p>
+    <p id="intro"></p>
+    <div class="bar" role="group" aria-label="Language" id="langbar">
+      <button data-l="both" class="on">Both</button>
+      <button data-l="en">English</button>
+      <button data-l="ta">தமிழ்</button>
+      <a href="#home-screen">Add to phone</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="list"><p>Loading lessons…</p></div>
+
+  <section class="help" id="home-screen">
+    <h2>Keep this app on your phone</h2>
+    <p class="ta" style="margin-top:0">இந்தப் பக்கத்தை உங்கள் போனின் முகப்புத் திரையில் சேர்க்கலாம்.</p>
+    <div class="steps">
+      <div>
+        <h3>Android phone (Chrome)</h3>
+        <ol>
+          <li>Open this page in Chrome.</li>
+          <li>Tap the three dots ⋮ at the top right.</li>
+          <li>Tap <b>Add to Home screen</b>, then <b>Add</b>.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>iPhone (Safari)</h3>
+        <ol>
+          <li>Open this page in Safari.</li>
+          <li>Tap the Share button at the bottom.</li>
+          <li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Saving mobile data</h3>
+        <ol>
+          <li>Videos in this app are about 2 MB each, so they play on slow internet.</li>
+          <li>Use Wi‑Fi when you can.</li>
+          <li>Captions are on. Turn them off from the video's menu if you like.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div id="foot"></div>
+</footer>
+
+<script>
+{
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^https:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
+const $ = id => document.getElementById(id);
+const ytIcon = '<svg viewBox="0 0 64 46" aria-hidden="true"><rect width="64" height="46" rx="12" fill="#ff0000"/><path d="M26 13l18 10-18 10z" fill="#fff"/></svg>';
+
+let data;
+try { data = JSON.parse($('data').textContent); } catch (e) { data = {teacher:'', title:'Lessons', titleTa:'', intro:'', lessons:[]}; }
+if (!Array.isArray(data.lessons)) data.lessons = [];
+
+let store = {};
+try { store = JSON.parse(localStorage.getItem('lessons-done') || '{}'); } catch (e) {}
+const key = l => l.title || '';
+
+function player(v, lang, i) {
+  v = v || {};
+  const label = lang === 'en' ? 'English' : 'தமிழ் (Tamil)';
+  const yt = safeUrl(v.youtube);
+  let body, info = '';
+  if (yt) {
+    body = `<a class="yt" href="${esc(yt)}" target="_blank" rel="noopener">${ytIcon}<span>${lang === 'en' ? 'Watch on YouTube' : 'YouTube-இல் பார்க்க'}</span></a>`;
+  } else if (v.file) {
+    info = v.info ? `<small>${esc(v.info)}</small>` : '';
+    const cc = v.captions ? `<track kind="captions" srclang="${lang}" label="${label}" src="${esc(v.captions)}" default>` : '';
+    body = `<video controls preload="none" playsinline ${v.poster ? `poster="${esc(v.poster)}"` : ''} aria-label="Lesson ${i + 1}, ${label}"><source src="${esc(v.file)}" type="video/mp4">${cc}</video>`;
+  } else {
+    body = `<div class="soon">${lang === 'en' ? 'Video coming soon' : 'வீடியோ விரைவில்'}</div>`;
+  }
+  return `<div class="v" data-lang="${lang}"><p class="lang">${label}${info}</p>${body}</div>`;
+}
+
+/* quiz */
+const qa = {};
+let best = {};
+try { best = JSON.parse(localStorage.getItem('quiz-best') || '{}'); } catch (e) {}
+function tx(en, ta) {
+  en = en || ''; ta = ta || '';
+  if (curLang === 'ta') return esc(ta || en);
+  if (curLang === 'en' || !ta) return esc(en || ta);
+  return esc(en) + `<span class="tq">${esc(ta)}</span>`;
+}
+function quizHtml(l, i) {
+  const qs = Array.isArray(l.quiz) ? l.quiz.filter(q => q && Array.isArray(q.opts) && q.opts.length > 1) : [];
+  if (!qs.length) return '';
+  const st = qa[i] = qa[i] || {};
+  const done = Object.keys(st).length, right = qs.filter((q, j) => st[j] === +q.ans).length;
+  const b = best[key(l)];
+  const items = qs.map((q, j) => {
+    const pick = st[j], answered = pick !== undefined;
+    const opts = q.opts.map((o, k) => {
+      const cls = answered ? (k === +q.ans ? ' right' : (k === pick ? ' wrong' : '')) : '';
+      return `<button class="opt${cls}" data-q="${i}:${j}:${k}" ${answered ? 'disabled' : ''}>${String.fromCharCode(65 + k)}. ${tx(o, (q.optsTa || [])[k])}</button>`;
+    }).join('');
+    const fb = answered ? `<p class="fb">${pick === +q.ans ? `<b class="ok">${tx('Correct!', 'சரி!')}</b>` : `<b class="no">${tx('Not quite.', 'தவறு.')}</b>`} ${tx(q.why, q.whyTa)}</p>` : '';
+    return `<div class="q"><p>${j + 1}. ${tx(q.q, q.qTa)}</p>${opts}${fb}</div>`;
+  }).join('');
+  const score = done === qs.length ? `<div class="score"><span>${tx('Your score: ' + right + ' out of ' + qs.length, 'உங்கள் மதிப்பெண்: ' + qs.length + '-க்கு ' + right)}</span><button class="btn" data-retry="${i}">${tx('Try again', 'மீண்டும் முயற்சி')}</button></div>` : '';
+  const bestTxt = b !== undefined ? ` · ${tx('Best', 'சிறந்தது')}: ${b}/${qs.length}` : '';
+  return `<details class="quiz" data-i="${i}" ${quizOpen[i] ? 'open' : ''}><summary>${tx('Quiz: ' + qs.length + ' questions', 'வினாடி வினா: ' + qs.length + ' கேள்விகள்')}${bestTxt}</summary><div class="qbody">${items}${score}</div></details>`;
+}
+const quizOpen = {};
+function redrawQuiz(i) {
+  const old = document.querySelector(`details.quiz[data-i="${i}"]`); if (!old) return;
+  const t = document.createElement('div'); t.innerHTML = quizHtml(data.lessons[i], i);
+  old.replaceWith(t.firstElementChild);
+}
+
+function render() {
+  $('who').textContent = data.teacher || '';
+  $('ttl').textContent = data.title || '';
+  $('ttlta').textContent = data.titleTa || '';
+  $('intro').textContent = data.intro || '';
+  $('foot').textContent = (data.teacher ? 'Lessons by ' + data.teacher + ' · ' : '') + 'Free for every student';
+  $('list').innerHTML = data.lessons.length ? data.lessons.map((l, i) => `
+    <article class="lesson">
+      <span class="num">Lesson ${i + 1} · பாடம் ${i + 1}</span>
+      <h2>${esc(l.title)}</h2>
+      <p class="ta">${esc(l.tamil)}</p>
+      <div class="pair">${player(l.en, 'en', i)}${player(l.ta, 'ta', i)}</div>
+      ${quizHtml(l, i)}
+      <label class="done"><input type="checkbox" data-k="${esc(key(l))}" ${store[key(l)] ? 'checked' : ''}> I have finished this lesson · முடித்துவிட்டேன்</label>
+    </article>`).join('') : '<p>Lessons are coming soon.</p>';
+  setLang(curLang);
+}
+
+$('list').addEventListener('change', e => {
+  const b = e.target.closest('input[data-k]'); if (!b) return;
+  store[b.dataset.k] = b.checked;
+  try { localStorage.setItem('lessons-done', JSON.stringify(store)); } catch (e) {}
+});
+
+$('list').addEventListener('click', e => {
+  const o = e.target.closest('button[data-q]');
+  if (o) {
+    const [i, j, k] = o.dataset.q.split(':').map(Number);
+    const l = data.lessons[i], qs = l.quiz.filter(q => q && Array.isArray(q.opts) && q.opts.length > 1);
+    qa[i][j] = k;
+    if (Object.keys(qa[i]).length === qs.length) {
+      const r = qs.filter((q, n) => qa[i][n] === +q.ans).length;
+      if (best[key(l)] === undefined || r > best[key(l)]) { best[key(l)] = r; try { localStorage.setItem('quiz-best', JSON.stringify(best)); } catch (e) {} }
+    }
+    redrawQuiz(i);
+    const nx = document.querySelector(`details.quiz[data-i="${i}"] .q:nth-child(${j + 1})`); nx && nx.scrollIntoView({block: 'nearest'});
+    return;
+  }
+  const r = e.target.closest('button[data-retry]');
+  if (r) { const i = +r.dataset.retry; qa[i] = {}; redrawQuiz(i); document.querySelector(`details.quiz[data-i="${i}"]`).scrollIntoView(); }
+});
+$('list').addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.quiz')) quizOpen[d.dataset.i] = d.open; }, true);
+
+document.addEventListener('play', e => {
+  document.querySelectorAll('video').forEach(v => { if (v !== e.target) v.pause(); });
+}, true);
+
+const btns = document.querySelectorAll('#langbar button');
+let curLang = 'both';
+try { curLang = localStorage.getItem('lessons-lang') || 'both'; } catch (e) {}
+function setLang(l) {
+  curLang = l;
+  btns.forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  document.querySelectorAll('.v').forEach(v => v.classList.toggle('hidden', l !== 'both' && v.dataset.lang !== l));
+  document.querySelectorAll('details.quiz').forEach(d => redrawQuiz(+d.dataset.i));
+  try { localStorage.setItem('lessons-lang', l); } catch (e) {}
+}
+btns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+render();
+
+}
+</script>
+</body>
+</html>
