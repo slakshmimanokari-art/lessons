@@ -784,7 +784,7 @@ function panelHtml(l, i, k) {
   if (k === 1) {
     const e = l.etext || {};
     if (!e.file && !e.pdf) return soon();
-    return `${e.file ? `<button class="dl" data-read="${i}">📖 ${tx('Read here', 'இங்கே படிக்க')}</button>` : ''}${e.pdf ? `<a class="dl alt" href="${esc(e.pdf)}" download>⬇ ${tx('Download PDF', 'PDF பதிவிறக்க')}${e.pdfInfo ? ' · ' + esc(e.pdfInfo) : ''}</a>` : ''}<div class="etext-box" id="et-${i}"></div>`;
+    return `${e.file ? `<button class="dl" data-read="${i}">📖 ${tx('Read here', 'இங்கே படிக்க')}</button>` : ''}${e.pdf ? `<a class="dl alt" href="${esc(e.pdf)}" ${/^https:/.test(e.pdf) ? 'target="_blank" rel="noopener"' : 'download'}>⬇ ${tx('Download PDF', 'PDF பதிவிறக்க')}${e.pdfInfo ? ' · ' + esc(e.pdfInfo) : ''}</a>` : ''}<div class="etext-box" id="et-${i}"></div>`;
   }
   if (k === 2) {
     const R = l.resources || {};
