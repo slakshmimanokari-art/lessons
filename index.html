@@ -15,6 +15,7 @@ header{background:var(--mar);color:#fffdf8;padding:28px 16px 30px;border-bottom:
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 header .wrap{padding:0}
 .role{margin:0;font-size:14px;color:#eef0e8;line-height:1.4}
+.course{font-size:14px;color:var(--soft);border-left:3px solid var(--gold);padding-left:8px;margin:-6px 0 12px;line-height:1.45}
 .ec{margin:2px 0 0;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#eef0e8}
 .who{margin:0;color:#f6e3d3;font-weight:600;font-size:17px}
 h1{margin:4px 0 6px;font-size:clamp(32px,7vw,48px);line-height:1.05;font-weight:800}
@@ -839,7 +840,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     "pdfInfo": "17 pages · 0.6 MB"
    }
   }
- ]
+ ],
+ "course": "Course: Design Research · Programme: M.Sc Textiles and Apparel Design · Periyar University, Salem",
+ "alsoFor": "Also suitable for: B.Sc / M.Sc Costume Design & Fashion, B.Des Fashion, B.Voc Fashion Technology"
 }</script><!--/DATA-->
 <header>
   <div class="wrap">
@@ -1028,6 +1031,7 @@ function render() {
       <span class="num">Lesson ${i + 1} · பாடம் ${i + 1}</span>
       <h2>${esc(l.title)}</h2>
       <p class="ta">${esc(l.tamil)}</p>
+      ${data.course ? `<p class="course">${esc(data.course)}${data.alsoFor ? `<br>${esc(data.alsoFor)}` : ''}</p>` : ''}
       ${quadrants(l, i)}
       <label class="done"><input type="checkbox" data-k="${esc(key(l))}" ${store[key(l)] ? 'checked' : ''}> I have finished this lesson · முடித்துவிட்டேன்</label>
     </article>`).join('') : '<p>Lessons are coming soon.</p>';
